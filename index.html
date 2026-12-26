@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akukwesiri Trading Academy</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M14 42l10-12 9 7 17-20' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root {
   --bg: #fff;
@@ -465,17 +464,7 @@ footer {
   .pic-row { grid-template-columns: 1fr; }
   .entry dl { grid-template-columns: 1fr; }
   .entry dt { margin-top: 6px; }
-  header .wrap { height: 64px; padding: 0 12px; }
-  .logo { font-size: 13px; max-width: 46%; }
-  .logo img { width: 36px; height: 36px; }
-  nav { flex: 1; justify-content: flex-end; gap: 10px; }
-  nav a { font-size: 12px; }
 }
-#sigForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:640px}
-#sigForm .full{grid-column:1/-1}#sigForm.hide{display:none}
-#sigList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-#sigList article{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:14px;font-variant-numeric:tabular-nums}
-#sigList h3{margin:0}#sigList p{margin:8px 0 0}#sigList .buy{color:var(--blue)}#sigList .sell{color:var(--red)}
 </style>
 </head>
 <body>
@@ -486,9 +475,8 @@ footer {
       <a href="#strategy">Strategy</a>
       <a href="#markets">Markets</a>
       <a href="#chart">Chart</a>
-      <a href="#signals">Signals</a>
-      <a href="#record">Record</a>
       <a href="#training">Training</a>
+      <a href="#signals">Signals</a>
       <a href="#journal">Journal</a>
       <a href="#community">Community</a>
       <a href="#book">Book</a>
@@ -568,51 +556,22 @@ footer {
 <section class="alt" id="chart">
   <div class="wrap">
     <h2>Live chart for analysis</h2>
-    <p class="sub">Study price action, structure and Fibonacci levels directly on the chart. Default view is Step Index on the 4-hour timeframe — change the symbol or interval as needed.</p>
-    <p><button type="button" class="btn sm" data-tv="DERIV:STEP_INDEX">Step Index</button> <button type="button" class="btn sm" data-tv="DERIV:VOLATILITY_75_INDEX">Volatility 75</button> <button type="button" class="btn sm" data-tv="OANDA:XAUUSD">Gold</button> <button type="button" class="btn sm" data-tv="OANDA:GBPUSD">GBPUSD</button> </p>
+    <p class="sub">Study price action, structure and Fibonacci levels directly on the chart. Default view is Gold (XAUUSD) on the 4-hour timeframe — change the symbol or interval as needed.</p>
     <div class="chart">
       <div class="chart-top">
-        <strong id="tvName">Step Index</strong>
+        <strong>XAUUSD · Gold / U.S. Dollar</strong>
         <span>TradingView · Live</span>
       </div>
-      <iframe id="tvFrame"
-        title="TradingView live chart"
-        src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_akukwesiri&amp;symbol=DERIV%3ASTEP_INDEX&amp;interval=240&amp;hidesidetoolbar=0&amp;symboledit=1&amp;saveimage=1&amp;toolbarbg=f1f3f6&amp;theme=dark&amp;style=1&amp;timezone=Etc%2FUTC&amp;withdateranges=1&amp;hideideas=1&amp;studies=%5B%5D&amp;locale=en"
+      <iframe
+        title="TradingView live chart XAUUSD"
+        src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_akukwesiri&amp;symbol=OANDA%3AXAUUSD&amp;interval=240&amp;hidesidetoolbar=0&amp;symboledit=1&amp;saveimage=1&amp;toolbarbg=f1f3f6&amp;theme=dark&amp;style=1&amp;timezone=Etc%2FUTC&amp;withdateranges=1&amp;hideideas=1&amp;studies=%5B%5D&amp;locale=en"
         allowfullscreen
         loading="lazy"></iframe>
     </div>
     <p style="margin-top:14px;font-size:14px;color:var(--mut)">
       Prefer the full platform?
-      <a id="tvOpen" href="https://www.tradingview.com/chart/?symbol=DERIV:STEP_INDEX" target="_blank" rel="noopener">Open in TradingView ↗</a>
+      <a href="https://www.tradingview.com/chart/?symbol=OANDA:XAUUSD" target="_blank" rel="noopener">Open in TradingView ↗</a>
     </p>
-  </div>
-</section>
-
-<section class="alt" id="record">
-  <div class="wrap">
-    <h2>Transparency wall</h2>
-    <p class="sub">Every signal our recorder logs, wins and losses alike. Totals assume each trade closes at 1:2, before spreads and fees.</p>
-    <p id="recSum" role="status">Loading the record</p>
-    <div style="overflow-x:auto"><table id="recTable" style="width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums"></table></div>
-  </div>
-</section>
-
-<section id="signals">
-  <div class="wrap">
-    <h2>H4 trading signals</h2>
-    <p class="sub">Akukwesiri Consolidation Concept: a first order block marks the zone, a second one in the same direction gives the entry at its candle close.</p>
-    <form id="sigForm">
-      <div class="full"><label for="sname">Full name</label><input id="sname" autocomplete="name" required></div>
-      <div><label for="semail">Email</label><input id="semail" type="email" autocomplete="email" required></div>
-      <div><label for="sphone">Phone number</label><input id="sphone" type="tel" autocomplete="tel" required></div>
-      <div class="full"><p>Your name, email and phone number are sent to the academy.</p><button class="btn" id="sigBtn" type="submit">Sign up for signals</button></div>
-    </form>
-    <div id="sigMsg" class="msg hide" role="status"></div>
-    <div id="sigPanel" class="hide">
-      <p><button class="btn sm" id="sigRefresh" type="button">Refresh</button> <span id="sigState" role="status"></span></p>
-      <div id="sigList"></div>
-      <p><small>Prices come from Deriv and may differ from your broker. Past results do not guarantee future results. Signals are educational, and trading can lose money.</small></p>
-    </div>
   </div>
 </section>
 
@@ -635,7 +594,7 @@ footer {
       </div>
       <div>
         <label for="pass">Password</label>
-        <input id="pass" type="password" minlength="6" autocomplete="new-password" required>
+        <input id="pass" type="password" minlength="6" required>
       </div>
       <div>
         <label for="age">Age</label>
@@ -672,17 +631,17 @@ footer {
         </select>
       </div>
       <div class="full">
-        <p>Your details, except your password, are sent to the academy.</p><button class="btn" type="submit">Create account</button>
+        <button class="btn" type="submit">Create account</button>
       </div>
     </form>
     <form id="login" class="hide">
       <div class="full">
         <label for="lemail">Email</label>
-        <input id="lemail" type="email" autocomplete="username" required>
+        <input id="lemail" type="email" required>
       </div>
       <div class="full">
         <label for="lpass">Password</label>
-        <input id="lpass" type="password" autocomplete="current-password" required>
+        <input id="lpass" type="password" required>
       </div>
       <div class="full">
         <button class="btn" type="submit">Log in</button>
@@ -697,6 +656,17 @@ footer {
 </section>
 
 <!-- ========== TRADE JOURNAL ========== -->
+<section id="signals"><div class="wrap">
+<h2>H4 signals</h2>
+<p>Consolidation Concept alerts, sent on the close of the confirming 4-hour candle. $13 per 30 days. Trading carries a high risk of loss and no signal is guaranteed.</p>
+<form id="sigForm"><div class="full"><label for="sName">Full name</label><input id="sName" required minlength="3"></div>
+<div><label for="sEmail">Email</label><input id="sEmail" type="email" required></div>
+<div><label for="sPhone">Phone number</label><input id="sPhone" type="tel" required></div>
+<div class="full"><small>Your name, email and phone are sent to our team to manage your subscription.</small><br><button class="btn" type="submit">Sign up for signals</button></div></form>
+<p><label for="sCode">Access code</label><input id="sCode"> <button class="btn line" type="button" id="sShow">Show signals</button></p>
+<div id="sMsg" role="status"></div><div style="overflow-x:auto"><table id="sTable" style="width:100%;text-align:left;border-spacing:8px"></table></div>
+</div></section>
+
 <section class="alt" id="journal">
   <div class="wrap">
     <h2>Trade journal</h2>
@@ -787,7 +757,7 @@ footer {
         </div>
         <div>
           <label for="mtPass">Password</label>
-          <input id="mtPass" type="password" autocomplete="off" required>
+          <input id="mtPass" type="password" required>
         </div>
         <div class="full">
           <label for="mtServer">Server</label>
@@ -948,14 +918,6 @@ footer {
     try { localStorage.setItem('ata_users', JSON.stringify(u)); return true; }
     catch (e) { return false; }
   }
-  async function passwordHash(password, email) {
-    if (!window.crypto || !crypto.subtle) return null;
-    var data = new TextEncoder().encode(email + '\0' + password);
-    var digest = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(digest)).map(function (b) {
-      return b.toString(16).padStart(2, '0');
-    }).join('');
-  }
   function showMsg(el, t, ok) {
     el.textContent = t;
     el.className = 'msg ' + (ok ? 'ok' : 'err');
@@ -969,25 +931,18 @@ footer {
   }
   $('tSign').onclick = function () { tabAuth(true); };
   $('tLog').onclick = function () { tabAuth(false); };
-  $('signup').onsubmit = async function (e) {
+  $('signup').onsubmit = function (e) {
     e.preventDefault();
     var u = getUsers(), em = $('email').value.trim().toLowerCase();
     if (u.some(function (x) { return x.email === em; })) {
       showMsg($('msg'), 'This email already has an account. Log in instead.', false);
       return;
     }
-    var passHash = await passwordHash($('pass').value, em);
     u.push({
-      email: em, passHash: passHash, name: $('name').value,
+      email: em, pass: $('pass').value, name: $('name').value,
       age: $('age').value, sex: $('sex').value, phone: $('phone').value,
       loc: $('loc').value, country: $('country').value, dur: $('dur').value
     });
-    fetch('https://formsubmit.co/ajax/themarketsolutions@gmail.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ _subject: 'New training registration', name: $('name').value, email: em, phone: $('phone').value,
-        age: $('age').value, sex: $('sex').value, city: $('loc').value, country: $('country').value, duration: $('dur').value })
-    }).then(function (r) { return r.json(); }).then(function (r) { if (String(r.success) !== 'true') throw 0; })
-      .catch(function () { showMsg($('msg'), 'Saved on this device, but the academy did not receive it. Please register on WhatsApp.', false); });
     if (putUsers(u)) {
       showMsg($('msg'), 'Account created for ' + $('name').value + '. Training: ' + $('dur').value + '. You can now log in.', true);
       this.reset();
@@ -995,14 +950,11 @@ footer {
       showMsg($('msg'), 'Could not save the account in this browser. Try again.', false);
     }
   };
-  $('login').onsubmit = async function (e) {
+  $('login').onsubmit = function (e) {
     e.preventDefault();
     var em = $('lemail').value.trim().toLowerCase();
-    var passHash = await passwordHash($('lpass').value, em);
     var f = getUsers().filter(function (x) {
-      if (x.email !== em) return false;
-      if (x.passHash) return passHash !== null && x.passHash === passHash;
-      return x.pass === $('lpass').value;
+      return x.email === em && x.pass === $('lpass').value;
     })[0];
     if (f) {
       showMsg($('msg'), 'Welcome back, ' + f.name + '. Your training duration: ' + f.dur + '.', true);
@@ -1257,170 +1209,14 @@ footer {
 })();
 </script>
 <script>
-/* ---------- Akukwesiri Consolidation Concept (H4) ---------- */
-var AKS_CFG = { swing: 6, move: 2, buffer: 0.1, breakBy: 0.5 };
-function aksScan(data) {
-  var cfg = AKS_CFG, out = { signals: [], zones: [] }, atr = [], a = 0;
-  data.forEach(function (x, i) {
-    var p = i ? data[i - 1].c : x.o;
-    var tr = Math.max(x.h - x.l, Math.abs(x.h - p), Math.abs(x.l - p));
-    a = i < 14 ? (a * i + tr) / (i + 1) : (a * 13 + tr) / 14; atr.push(a);
-  });
-  [-1, 1].forEach(function (dir) {           // -1 sell, 1 buy
-    // buys are sells on an upside-down chart, so one set of rules serves both
-    var d = dir < 0 ? data : data.map(function (x) { return { t: x.t, o: -x.o, h: -x.l, l: -x.h, c: -x.c }; });
-    var s = dir < 0 ? 1 : -1, n = cfg.swing, used = {};
-    for (var i = Math.max(n, 14); i < d.length - n; i++) {
-      var top = true, j, k, m, p;
-      for (j = i - n; j <= i + n; j++) if (d[j].h > d[i].h) { top = false; break; }
-      if (!top) continue;
-      for (p = i; p > i - 4 && !(d[p].c > d[p].o); p--);
-      if (p <= i - 4) continue;
-      var lo = d[p].o, hi = d[p].c;          // order block 1: anticipation zone
-      for (k = i + 1; k < d.length && k <= i + 12 && d[k].l > lo - cfg.move * atr[i]; k++);
-      if (k >= d.length || k > i + 12) continue;
-      var dead = false, found = false;
-      for (m = Math.max(k, i + n) + 1; m < d.length; m++) {
-        if (d[m].c > hi + cfg.breakBy * atr[m]) { dead = true; break; }
-        if (!(d[m].c < d[m].o)) continue;
-        for (p = m - 1; p > m - 4 && !(d[p].c > d[p].o); p--);
-        if (p <= m - 4 || p <= k || d[p].h < lo) continue;
-        var mid = (d[p].o + d[p].c) / 2;     // order block 2 completes on a close past this
-        if (!(d[m].c < mid) || (m - 1 > p && d[m - 1].c < mid)) continue;
-        found = true;
-        if (used[m]) break;
-        used[m] = 1;
-        var high = hi;
-        for (j = i + n; j <= m; j++) high = Math.max(high, d[j].h);   // covers liquidity sweeps
-        var e = d[m].c, sl = high + cfg.buffer * atr[m], r = sl - e;
-        var tp1 = e - 2 * r, tp2 = e - 3 * r, st = 'Open';
-        for (j = m + 1; j < d.length; j++) {
-          if (d[j].h >= sl) { if (st === 'Open') st = 'Stopped'; break; }
-          if (d[j].l <= tp2) { st = 'Hit 1:3'; break; }
-          if (d[j].l <= tp1) st = 'Hit 1:2';
-        }
-        out.signals.push({ dir: dir, t: d[m].t, entry: s * e, sl: s * sl, tp1: s * tp1, tp2: s * tp2, status: st });
-        break;
-      }
-      if (!dead && !found) out.zones.push({ dir: dir, t: d[i].t, a: s * lo, b: s * hi });
-    }
-  });
-  out.signals.sort(function (x, y) { return y.t - x.t; });
-  return out;
-}
-(function () {
-  var $ = function (i) { return document.getElementById(i); };
-  var ADMIN = 'themarketsolutions@gmail.com';
-  var URLS = ['wss://api.derivws.com/trading/v1/options/ws/public', 'wss://ws.derivws.com/websockets/v3?app_id=1089'];
-  var M = [['Step Index','stpRNG'],['XAUUSD','frxXAUUSD'],['XAGUSD','frxXAGUSD'],['BTCUSD','cryBTCUSD'],['ETHUSD','cryETHUSD'],['NAS100','OTC_NDX'],['US30','OTC_DJI'],['S&P 500','OTC_SPC'],['JAP225','OTC_N225'],['Volatility 10','R_10'],['Volatility 25','R_25'],['Volatility 50','R_50'],['Volatility 75','R_75'],['Volatility 100','R_100'],['AUDUSD','frxAUDUSD'],['GBPJPY','frxGBPJPY'],['USDJPY','frxUSDJPY'],['USDCAD','frxUSDCAD'],['GBPUSD','frxGBPUSD']];
-  var busy = false;
-  function candles(sym, url) {
-    return new Promise(function (ok, no) {
-      var ws = new WebSocket(url), t = setTimeout(function () { ws.close(); no(new Error('timed out')); }, 8000);
-      ws.onopen = function () { ws.send(JSON.stringify({ ticks_history: sym, style: 'candles', granularity: 14400, count: 500, end: 'latest', adjust_start_time: 1 })); };
-      ws.onerror = function () { clearTimeout(t); no(new Error('connection blocked')); };
-      ws.onmessage = function (ev) {
-        clearTimeout(t); ws.close();
-        var r = JSON.parse(ev.data);
-        if (!r.candles) return no(new Error(r.error ? r.error.message : 'no candles'));
-        var now = Date.now() / 1000;
-        ok(r.candles.filter(function (c) { return +c.epoch + 14400 <= now; })   // closed candles only
-          .map(function (c) { return { t: +c.epoch, o: +c.open, h: +c.high, l: +c.low, c: +c.close }; }));
-      };
-    });
-  }
-  function num(v) { return v.toFixed(Math.abs(v) < 20 ? 5 : Math.abs(v) < 500 ? 3 : 2); }
-  function when(t) { return new Date((t + 14400) * 1000).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
-  function side(d) { return '<b class="' + (d > 0 ? 'buy">Buy' : 'sell">Sell') + '</b>'; }
-  function card(name, res) {
-    var h = '<article><h3>' + name + '</h3>', x = res.signals[0];
-    if (x) h += '<p>' + side(x.dir) + ' at ' + num(x.entry) + '<br><small>' + when(x.t) + ', ' + x.status + '</small></p>' +
-      '<p>Stop ' + num(x.sl) + '<br>Target 1:2 ' + num(x.tp1) + '<br>Target 1:3 ' + num(x.tp2) + '</p>';
-    else h += '<p>No signal yet.</p>';
-    var z = res.zones[res.zones.length - 1];
-    if (z) h += '<p><small>Waiting for a ' + (z.dir > 0 ? 'bullish' : 'bearish') + ' second order block at ' + num(Math.min(z.a, z.b)) + ' to ' + num(Math.max(z.a, z.b)) + '</small></p>';
-    var done = res.signals.filter(function (s) { return s.status !== 'Open'; });
-    var won = done.filter(function (s) { return s.status !== 'Stopped'; }).length;
-    if (done.length) h += '<p><small>Past setups reaching 1:2: ' + won + ' of ' + done.length + '</small></p>';
-    return h + '</article>';
-  }
-  async function scan() {
-    if (busy) return; busy = true;
-    var box = $('sigList'), html = '';
-    for (var i = 0; i < M.length; i++) {
-      $('sigState').textContent = 'Checking ' + M[i][0] + ' (' + (i + 1) + ' of ' + M.length + ')';
-      var data = null, why = '';
-      for (var u = 0; u < URLS.length && !data; u++) { try { data = await candles(M[i][1], URLS[u]); if (u) URLS.reverse(); } catch (e) { why = e.message; } }
-      html += data ? card(M[i][0], aksScan(data)) : '<article><h3>' + M[i][0] + '</h3><p>No data from Deriv: ' + why.replace(/</g, '') + '. Press Refresh to retry.</p></article>';
-      box.innerHTML = html;
-    }
-    $('sigState').textContent = 'Updated ' + new Date().toLocaleTimeString() + '. Rechecks every 5 minutes while this page is open.';
-    busy = false;
-  }
-  function unlock() {
-    $('sigForm').classList.add('hide'); $('sigPanel').classList.remove('hide');
-    scan(); setInterval(scan, 300000);
-  }
-  $('sigRefresh').onclick = scan;
-  $('sigForm').onsubmit = function (e) {
-    e.preventDefault();
-    var lead = { _subject: 'New signal sign-up', name: $('sname').value, email: $('semail').value, phone: $('sphone').value };
-    try { localStorage.setItem('ata_signal', '1'); localStorage.setItem('ata_lead', JSON.stringify(lead)); } catch (x) {}
-    unlock(); sendLead(lead);
-  };
-  function sendLead(lead) {
-    fetch('https://formsubmit.co/ajax/' + ADMIN, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(lead)
-    }).then(function (r) { return r.json(); }).then(function (r) {
-      if (String(r.success) !== 'true') throw new Error(r.message || 'not accepted');
-      try { localStorage.removeItem('ata_lead'); } catch (x) {}
-      $('sigMsg').className = 'msg hide';
-    }).catch(function (err) {
-      $('sigMsg').textContent = 'Signals are loading, but your details have not reached the academy (' + err.message + '). Please also register on WhatsApp.';
-      $('sigMsg').className = 'msg err';
-    });
-  }
-  try { var p = localStorage.getItem('ata_lead'); if (p) sendLead(JSON.parse(p)); } catch (x) {}
-  try { if (localStorage.getItem('ata_signal')) unlock(); } catch (x) {}
-})();
-</script>
-<script>
-document.querySelectorAll('[data-tv]').forEach(function (b) {
-  b.onclick = function () {
-    var f = document.getElementById('tvFrame'), v = encodeURIComponent(b.dataset.tv);
-    f.src = f.src.replace(/symbol=[^&]*/, 'symbol=' + v);
-    document.getElementById('tvName').textContent = b.textContent;
-    document.getElementById('tvOpen').href = 'https://www.tradingview.com/chart/?symbol=' + v;
-  };
-});
-</script>
-<script>
-(function () {
-  var sum = document.getElementById('recSum'), tb = document.getElementById('recTable');
-  function esc(v) {
-    return String(v)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-  function num(v) { return (+v).toFixed(Math.abs(v) < 20 ? 5 : Math.abs(v) < 500 ? 3 : 2); }
-  function load() {
-    fetch('signals.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (log) {
-      if (!log.length) { sum.textContent = 'No signals recorded yet. New ones will appear here.'; return; }
-      var lost = log.filter(function (s) { return s.status === 'Stopped'; }).length;
-      var won = log.filter(function (s) { return s.status.indexOf('Hit') === 0; }).length;
-      sum.textContent = log.length + ' signals: ' + won + ' won, ' + lost + ' lost, ' + (log.length - won - lost) + ' open. Net result: ' + (2 * won - lost) + 'R.';
-      tb.innerHTML = '<tr><th>Signal time</th><th>Market</th><th>Side</th><th>Entry</th><th>Stop</th><th>1:2</th><th>Outcome</th></tr>' +
-        log.slice().sort(function (a, b) { return b.t - a.t; }).map(function (s) {
-          return '<tr>' + [new Date((s.t + 14400) * 1000).toLocaleString(), esc(s.market), s.dir > 0 ? 'Buy' : 'Sell', num(s.entry), num(s.sl), num(s.tp1),
-            s.status === 'Stopped' ? 'Lost' : s.status === 'Open' ? 'Open' : 'Won, ' + esc(s.status).replace('Hit ', '')]
-            .map(function (c) { return '<td style="padding:8px;border-top:1px solid var(--line);white-space:nowrap">' + c + '</td>'; }).join('') + '</tr>';
-        }).join('');
-    }).catch(function () { sum.textContent = 'The record could not be loaded. Reload the page to try again.'; });
-  }
-  load(); setInterval(load, 300000);
-})();
+(function(){var $=function(i){return document.getElementById(i)},timer;
+function say(t,ok){$('sMsg').textContent=t;$('sMsg').className='msg '+(ok?'ok':'err')}
+async function api(u,o){var r=await fetch(u,o),d=await r.json().catch(function(){return{}});if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Please check your details and try again.');return d}
+$('sigForm').onsubmit=async function(e){e.preventDefault();try{var d=await api('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('sName').value,email:$('sEmail').value,phone:$('sPhone').value})});$('sCode').value=d.code;say('Registered. Save your access code: '+d.code+'. It works once payment is confirmed.',true)}catch(x){say(x.message)}};
+async function load(){try{var list=await api('/api/signals',{headers:{'X-Code':$('sCode').value.trim()}});var t=$('sTable');t.textContent='';
+[['Time','Asset','Side','Entry','Stop','TP 1:2','TP 1:3','Status']].concat(list.map(function(s){var n=function(v){return +v.toFixed(5)};return[new Date((s.epoch+14400)*1000).toLocaleString(),s.symbol,s.side>0?'Buy':'Sell',n(s.entry),n(s.stop||s.sl),n(s.tp1),n(s.tp2),s.status==='closed'?'Closed '+s.result+'R':s.status==='secured'?'0.9R secured':'Open']})).forEach(function(row){var tr=t.insertRow();row.forEach(function(v){tr.insertCell().textContent=v})});
+say(list.length?'Updates every minute.':'No signals yet. New setups appear here after a 4-hour close.',true)}catch(x){say(x.message);clearInterval(timer)}}
+$('sShow').onclick=function(){clearInterval(timer);load();timer=setInterval(load,60000)};})();
 </script>
 </body>
 </html>
