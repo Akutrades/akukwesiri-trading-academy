@@ -1,4 +1,4 @@
-import asyncio, hashlib, hmac, html, json, os, re, secrets, smtplib, sqlite3, time
+import asyncio, hashlib, hmac, html, json, os, re, secrets, smtplib, sqlite3, ssl, time
 from contextlib import asynccontextmanager
 from email.message import EmailMessage
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -16,10 +16,20 @@ health={"last_cycle":0,"errors":{}}; hits={}
 def sign(uid): return hmac.new(SECRET.encode(),str(uid).encode(),hashlib.sha256).hexdigest()
 
 def mail(uid,name,email,phone,code):
-    m=EmailMessage(); m["From"]=os.environ["SMTP_USER"]; m["To"]=ADMIN; m["Subject"]="New signal signup"
-    m.set_content(f"Name: {name}\nEmail: {email}\nPhone: {phone}\nAccess code: {code}\n\nAfter payment, activate 30 days:\n{BASE}/admin?id={uid}&key={sign(uid)}")
-    with smtplib.SMTP_SSL(os.getenv("SMTP_HOST","smtp.gmail.com"),465,timeout=20) as s:
-        s.login(os.environ["SMTP_USER"],os.environ["SMTP_PASS"]); s.send_message(m)
+    user=os.environ["SMTP_USER"].strip(); password="".join(os.environ["SMTP_PASS"].split())
+    host=os.getenv("SMTP_HOST","smtp.gmail.com").strip(); base=BASE.strip().rstrip("/")
+    m=EmailMessage(); m["From"]=user; m["To"]=ADMIN.strip(); m["Subject"]="New signal signup"
+    m.set_content(f"Name: {name}\nEmail: {email}\nPhone: {phone}\nAccess code: {code}\n\nAfter payment, activate 30 days:\n{base}/admin?id={uid}&key={sign(uid)}")
+    tls=ssl.create_default_context()
+    for port in (587,465):
+        try:
+            server=smtplib.SMTP_SSL(host,port,timeout=20,context=tls) if port==465 else smtplib.SMTP(host,port,timeout=20)
+            with server as s:
+                if port==587: s.starttls(context=tls)
+                s.login(user,password); s.send_message(m)
+            return
+        except OSError:
+            if port==465: raise
 def flush():
     for row in db.execute("select id,name,email,phone,code from users where mailed=0").fetchall():
         try: mail(*row); db.execute("update users set mailed=1 where id=?",(row[0],)); db.commit()
