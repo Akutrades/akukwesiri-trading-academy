@@ -1,6 +1,5 @@
-import asyncio, hashlib, hmac, html, json, os, re, secrets, smtplib, sqlite3, ssl, time
+import asyncio, hashlib, hmac, html, json, os, re, secrets, sqlite3, time, urllib.request
 from contextlib import asynccontextmanager
-from email.message import EmailMessage
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
@@ -16,20 +15,11 @@ health={"last_cycle":0,"errors":{}}; hits={}
 def sign(uid): return hmac.new(SECRET.encode(),str(uid).encode(),hashlib.sha256).hexdigest()
 
 def mail(uid,name,email,phone,code):
-    user=os.environ["SMTP_USER"].strip(); password="".join(os.environ["SMTP_PASS"].split())
-    host=os.getenv("SMTP_HOST","smtp.gmail.com").strip(); base=BASE.strip().rstrip("/")
-    m=EmailMessage(); m["From"]=user; m["To"]=ADMIN.strip(); m["Subject"]="New signal signup"
-    m.set_content(f"Name: {name}\nEmail: {email}\nPhone: {phone}\nAccess code: {code}\n\nAfter payment, activate 30 days:\n{base}/admin?id={uid}&key={sign(uid)}")
-    tls=ssl.create_default_context()
-    for port in (587,465):
-        try:
-            server=smtplib.SMTP_SSL(host,port,timeout=20,context=tls) if port==465 else smtplib.SMTP(host,port,timeout=20)
-            with server as s:
-                if port==587: s.starttls(context=tls)
-                s.login(user,password); s.send_message(m)
-            return
-        except OSError:
-            if port==465: raise
+    base=BASE.strip().rstrip("/")
+    text=f"Name: {name}\nEmail: {email}\nPhone: {phone}\nAccess code: {code}\n\nAfter payment, activate 30 days:\n{base}/admin?id={uid}&key={sign(uid)}"
+    req=urllib.request.Request(os.environ["MAIL_URL"].strip(),json.dumps({"text":text}).encode(),{"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        if r.read().decode("utf-8","replace").strip()!="ok": raise RuntimeError("mail script did not confirm")
 def flush():
     for row in db.execute("select id,name,email,phone,code from users where mailed=0").fetchall():
         try: mail(*row); db.execute("update users set mailed=1 where id=?",(row[0],)); db.commit()
